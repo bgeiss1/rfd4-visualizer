@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 rm -rf "$out" && mkdir -p "$out/data" "$out/js"
 
 for f in *.html; do [ "$f" = admin.html ] || cp "$f" "$out/"; done
-cp -R css vendor "$out/"
+cp -R css vendor img "$out/"
 cp -R js/pages "$out/js/"
 for f in js/*.js; do [ "$f" = js/admin.js ] || cp "$f" "$out/js/"; done
 cp data/*.json "$out/data/"
