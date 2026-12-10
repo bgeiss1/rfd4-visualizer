@@ -107,7 +107,7 @@
  "cond.C_PISTACK": "Ask for a stacked aromatic ring. It applies to whole rings, not single atoms.",
  "cond.C_PICATION": "Ask for a ring and cation pair, naming which side these atoms are.",
  "cond.C_CATH": "Ask for a fold, by its CATH class, architecture and topology. Use <code>x</code> for a level you want left open.",
- "cond.C_CENTROID": "Put a whole chain's centre at a position you name. All chains get one or none do.",
+ "cond.C_CENTROID": "Put a whole chain's center at a position you name. All chains get one or none do.",
  "cond.C_IDX": "Put selections into the same index group, so the model treats them as one numbering.",
  "cond.C_CRDGRP": "Hold a set of atoms rigid with respect to each other while letting them move as a unit. Clear any absolute coordinates with <code>C_CRD: false</code> first.",
  "cond.C_SEQ_PROB": "Set how likely a residue type is at these positions. Zero forbids it outright, which is how you ask for no cysteines.",
@@ -166,7 +166,7 @@
  "designs.pickTitle": "Which design",
  "designs.aboutTitle": "This one",
  "designs.cif": "RFD4 writes CIF, never PDB. Anything in your pipeline that only reads PDB needs a conversion step put in front of it.",
- "designs.confLegend": "coloured by the confidence in the B factor column, blue is low and red is high",
+ "designs.confLegend": "colored by the confidence in the B factor column, blue is low and red is high",
  "designs.listTitle": "All of them",
  "designs.list": "Every design from every captured run, with whatever was measured on it.",
 
