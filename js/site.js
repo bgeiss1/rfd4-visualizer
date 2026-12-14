@@ -115,8 +115,7 @@ export function header(active) {
   bar.className = 'lessonbar';
   bar.setAttribute('aria-label', 'Run steps');
   bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Steps</span><div class="tools">
-      <a class="tool${active === 'index' ? ' on' : ''}" href="index.html">${T('common.navOverview')}</a>
-      ${PAGES.map(p => `<a class="tool${p.page === active ? ' on' : ''}" href="${p.page}.html" title="${esc(Tplain('nav.' + p.page))}"${p.page === active ? ' aria-current="page"' : ''}>${p.page}</a>`).join('')}
+      ${PAGES.map((p, i) => `<a class="tool${p.page === active ? ' on' : ''}" href="${p.page}.html" title="${esc(p.page + ': ' + Tplain('nav.' + p.page))}" aria-label="${esc(p.page)}"${p.page === active ? ' aria-current="page"' : ''}>${i + 1}</a>`).join('')}
     </div></div>`;
   el.after(bar);
   footer();
