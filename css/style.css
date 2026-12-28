@@ -59,9 +59,9 @@ input[type="range"]:disabled { opacity: 0.4; }
 .results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; }
 @media (max-width: 900px) { .results { grid-template-columns: minmax(0, 1fr); } }
 .readouts, .terminal-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.readout { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 0.88rem; }
-.readout dt { color: var(--muted); }
-.readout dd { margin: 0; text-align: right; font-family: var(--font-mono); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 16px; margin: 0; font-size: 0.88rem; }
+.readout dt { color: var(--muted); overflow-wrap: anywhere; }
+.readout dd { margin: 0; text-align: right; font-family: var(--font-mono); font-size: 0.84rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .readout .sub { display: block; font-family: var(--font-body); font-size: 0.76rem; color: var(--muted); }
 .small-label { font-size: 0.76rem; color: var(--muted); }
 .groline { margin: 4px 0 0; font-size: 0.78rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
@@ -105,7 +105,7 @@ details p { margin-top: 6px; }
 #stdin { width: 100%; resize: vertical; font: 0.92rem var(--font-mono); background: var(--term); color: var(--term-fg); border: 0; border-radius: 6px; padding: 8px 10px; }
 .toggle.small { font-size: 0.8rem; color: var(--muted); }
 .toggle.small input { width: 14px; height: 14px; }
-.seg-inline { pointer-events: auto; display: inline-flex; gap: 4px; }
+.seg-inline { pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .chip[aria-pressed="true"] { background: var(--sw-teal); color: var(--term); border-color: var(--sw-teal); font-weight: 600; }
 .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -238,7 +238,7 @@ select { font: 0.84rem var(--font-body); padding: 6px 8px; border: 1px solid var
    BindCraft2 Lab additions: the pipeline drawing, the funnel, the
    settings form, the metric gates and the tables.
    --------------------------------------------------------------------------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
 .card h2 { margin-bottom: 2px; }
 .muted { color: var(--muted); }
 .small { font-size: 0.86rem; }
@@ -280,6 +280,8 @@ pre.code { margin: 0; background: var(--bg); border: 1px solid var(--line); bord
 .funnel-svg .f-ok { fill: var(--ok); }
 
 /* Tables */
+/* Wide tables scroll inside their panel instead of stretching the page. */
+.tscroll { overflow-x: auto; max-width: 100%; }
 table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 table.grid th, table.grid td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.grid thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }

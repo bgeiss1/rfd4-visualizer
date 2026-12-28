@@ -4,6 +4,8 @@
 // the metrics can say. Every number here comes from a real run's per_example_metrics.csv.
 
 const W = 760, ROW = 46, PAD = 16, LABEL = 190;
+// Advance width of one character in the 11px monospace used for the counts.
+const CHAR = 6.7;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // f: { rows: [{ label, n, cls }] }
@@ -11,7 +13,10 @@ export function funnel(f) {
   if (!f || !Array.isArray(f.rows) || !f.rows.length) return '';
   const top = Math.max(...f.rows.map(r => r.n || 0)) || 1;
   const h = PAD * 2 + ROW * f.rows.length;
-  const barW = W - LABEL - 110;
+  // Keep room on the right for the longest count plus its note, so no label runs off the panel.
+  const vals = f.rows.map(r => `${r.n ?? 0}${r.note ? ` ${r.note}` : ''}`);
+  const reserve = Math.max(110, Math.ceil(Math.max(...vals.map(v => v.length)) * CHAR) + 14);
+  const barW = Math.max(60, W - LABEL - reserve);
   let y = PAD, svg = '';
   for (const r of f.rows) {
     const w = Math.max(2, ((r.n || 0) / top) * barW);

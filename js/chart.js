@@ -10,6 +10,21 @@ function ticks(min, max, n = 5) {
   for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(+v.toPrecision(12));
   return out;
 }
+// Long metric names are used as axis labels. Measure the drawn label, shrink it, then trim its
+// front if it is still too long, so it stays inside the chart box instead of running past the panel.
+const MIN_AXIS = 6;
+function fitAxis(node, avail) {
+  if (!node || !node.getComputedTextLength) return;
+  let len = node.getComputedTextLength();
+  if (len <= avail) return;
+  const size = Math.max(MIN_AXIS, 12 * avail / len);
+  node.setAttribute('font-size', size.toFixed(1));
+  len = node.getComputedTextLength();
+  if (len <= avail) return;
+  const full = node.textContent;
+  const keep = Math.max(4, Math.floor(full.length * avail / len) - 1);
+  node.textContent = `\u2026${full.slice(full.length - keep)}`;
+}
 const fmt = v => {
   const a = Math.abs(v);
   if (a >= 1e5 || (a > 0 && a < 1e-2)) return (+v.toPrecision(3)).toExponential().replace('e+', 'e');
@@ -35,8 +50,8 @@ export function lineChart(el, opts) {
     <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${opts.ylabel} against ${opts.xlabel}">
       ${yt.map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}"/><text class="tick" x="${L - 6}" y="${py(v) + 4}" text-anchor="end">${log ? fmt(10 ** v) : fmt(v)}</text>`).join('')}
       ${xt.map(v => `<text class="tick" x="${px(v)}" y="${H - B + 16}" text-anchor="middle">${fmt(v)}</text>`).join('')}
-      <text class="axis" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${opts.xlabel}</text>
-      <text class="axis" x="12" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(T + H - B) / 2})">${opts.ylabel}</text>
+      <text class="axis xlab" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${opts.xlabel}</text>
+      <text class="axis ylab" x="12" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 12 ${(T + H - B) / 2})">${opts.ylabel}</text>
       ${opts.hline ? `<line class="target" x1="${L}" x2="${W - R}" y1="${py(tr(opts.hline.y))}" y2="${py(tr(opts.hline.y))}"/><text class="target-label" x="${W - R - 4}" y="${py(tr(opts.hline.y)) - 5}" text-anchor="end">${opts.hline.label}</text>` : ''}
       <path class="series" d="${path}"/>
       <line class="cursor" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
@@ -44,6 +59,8 @@ export function lineChart(el, opts) {
       <rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>
     </svg>`;
   const svg = el.querySelector('svg');
+  fitAxis(svg.querySelector('.xlab'), W - L - R);
+  fitAxis(svg.querySelector('.ylab'), H - T - B);
   const cursor = svg.querySelector('.cursor'), dot = svg.querySelector('.dot');
   const api = {
     at(xv) {
