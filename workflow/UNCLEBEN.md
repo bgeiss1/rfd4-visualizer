@@ -6,7 +6,7 @@ session has seen before.
 
 ## What this is for
 
-MIP 662 has three teaching sites. The third one, the RFD4 Visualizer, plays back real
+MIP 662 has three teaching sites. The third one, RFD4 Lab, plays back real
 RFD4-Proteina runs in a browser. The site is built and works. It needs real runs.
 
 ## The machine

@@ -1,7 +1,7 @@
-# RFD4 Visualizer
+# RFD4 Lab
 
 A teaching site for RFD4-Proteina, for MIP 662. It is the third of three sites built the
-same way, after the GROMACS visualizer (port 8002) and the BindCraft2 visualizer (port 8003).
+same way, after the GROMACS Lab (port 8002) and the BindCraft2 Lab (port 8003).
 This one runs on **port 8004**, so all four things can run at once alongside Shell Lab.
 
 Everything the site shows about a run comes from a real run. Until a run has been captured

@@ -1,5 +1,5 @@
 // Serves this folder at http://localhost:8004/ . Run: node serve.mjs (or npm run serve)
-// Shell Lab uses 8000/8001, the GROMACS visualizer 8002, the BindCraft2 visualizer 8003,
+// Shell Lab uses 8000/8001, GROMACS Lab 8002, BindCraft2 Lab 8003,
 // so all four can run at once.
 //
 // POST /api/text    saves the page text from the dashboard (admin.html) to data/text.json,
@@ -101,4 +101,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`RFD4 Visualizer: http://localhost:${port}/`));
+}).listen(port, '127.0.0.1', () => console.log(`RFD4 Lab: http://localhost:${port}/`));

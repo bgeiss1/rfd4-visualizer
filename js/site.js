@@ -1,7 +1,7 @@
 // Shared by every page: the RFD4-Proteina workflow, the header, data loading, and the
 // terminal each page uses.
 //
-// Same shape as js/site.js in the GROMACS and BindCraft2 visualizers, so all three behave alike.
+// Same shape as js/site.js in the GROMACS and BindCraft2 labs, so all three behave alike.
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const $ = id => document.getElementById(id);

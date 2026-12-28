@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Opens the text dashboard. Starts the local server first if it isn't running, using VS Code's
 # Node (or node, if installed). The "RFD4 Dashboard" app on the Desktop runs this.
-# Same shape as the GROMACS visualizer's tools/open_dashboard.sh, one port along.
+# Same shape as the GROMACS Lab's tools/open_dashboard.sh, one port along.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"   # apps start with a short PATH, and Publish needs git and gh
 site=$(cd "$(dirname "$0")/.." && pwd)
 port=${PORT:-8004}

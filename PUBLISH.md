@@ -1,6 +1,6 @@
 # Putting this site on GitHub Pages
 
-Same setup as the GROMACS visualizer: a public repo, Pages served by GitHub Actions, and
+Same setup as GROMACS Lab: a public repo, Pages served by GitHub Actions, and
 only the student pages published. The dashboard stays on your machine.
 
 The licence allows this. RFD4-Proteina is BSD 3-Clause for both the code and the weights,
@@ -64,7 +64,7 @@ NOINDEX=1 bash tools/build_pages.sh _site
 
 git init -b main
 git add -A
-git commit -m "RFD4 Visualizer: teaching site for RFD4-Proteina structure generation"
+git commit -m "RFD4 Lab: teaching site for RFD4-Proteina structure generation"
 gh repo create bgeiss1/rfd4-visualizer --public --source=. --remote=origin --push
 gh api -X POST repos/bgeiss1/rfd4-visualizer/pages -f build_type=workflow
 ```

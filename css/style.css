@@ -235,7 +235,7 @@ select { font: 0.84rem var(--font-body); padding: 6px 8px; border: 1px solid var
 .wstep .asks .why { font-size: 0.82rem; color: var(--muted); }
 
 /* ---------------------------------------------------------------------------
-   BindCraft2 visualizer additions: the pipeline drawing, the funnel, the
+   BindCraft2 Lab additions: the pipeline drawing, the funnel, the
    settings form, the metric gates and the tables.
    --------------------------------------------------------------------------- */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }

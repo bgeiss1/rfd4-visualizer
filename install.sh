@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs the RFD4 Visualizer next to the other MIP 662 sites.
+# Installs the RFD4 Lab next to the other MIP 662 sites.
 # Run it from the folder this archive unpacked into:   bash install.sh
 set -euo pipefail
 DEST="${1:-$HOME/Desktop/Code/MIP662_practice_tool/rfd4-visualizer}"

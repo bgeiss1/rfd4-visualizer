@@ -1,5 +1,5 @@
 {
-  "note": "BindCraft2 numbers for the same targets, copied across from the BindCraft2 visualizer so the compare page can put them side by side. One key per target, named the same way as the target field on a captured run in runs.json. Every figure here was read out of the campaign's own log on UncleBen, not estimated. hours is wall clock for the whole campaign, not GPU hours: the il15_lesson runs had the machine to themselves and used both cards, so wall clock is the honest number and the RFD4 column should be read the same way.",
+  "note": "BindCraft2 numbers for the same targets, copied across from BindCraft2 Lab so the compare page can put them side by side. One key per target, named the same way as the target field on a captured run in runs.json. Every figure here was read out of the campaign's own log on UncleBen, not estimated. hours is wall clock for the whole campaign, not GPU hours: the il15_lesson runs had the machine to themselves and used both cards, so wall clock is the honest number and the RFD4 column should be read the same way.",
   "3evg_apo": {
     "trajectories": 40,
     "accepted": 1,
